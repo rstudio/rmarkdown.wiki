@@ -16,7 +16,7 @@ This works fine in static R Markdown documents, but doesn't work in interactive 
 
 ## What's going on?
 
-When you use `rmarkdown::run`, this is what's happening beneath the covers:
+When you use `rmarkdown::run` (or the *Run Document* button in RStudio), this is what's happening beneath the covers:
 
 1. Your R Markdown document is rendered to a temporary folder on disk.
 2. A Shiny web server is started to serve content from the temporary folder.
@@ -37,3 +37,5 @@ Currently, the best workaround is to host the external resources elsewhere, and 
 ## When will this be fixed?
 
 In the next few months we're hoping to design a mechanism by which you can declaratively describe your document's dependencies and selectively expose external resources, so that it's possible to use relative URLs in interactive documents without exposing entire host folders on the Shiny web server. 
+
+Watch this issue for status: [#139](https://github.com/rstudio/rmarkdown/issues/139)
