@@ -12,9 +12,6 @@ To address these requirements a new `runtime: shiny_prerendred` mode is currentl
 devtools::install_github("rstudio/rmarkdown", ref = "v1.0-patch")
 ```
 
-If you are using RStudio you will also want to download the [daily build of RStudio]() (v1.0.101 or higher) as it includes enhancements that enable you to easily run and preview `runtime: shiny_prerendered` documents within the IDE.
-
-
 ## Rendering and Serving
 
 The execution of documents with `runtime: shiny_prerendered` is divided into two main contexts:
@@ -91,7 +88,7 @@ You can further improve the performance of data rendering by adding the `cache=T
     dataset <- sample_n(dataset, 1000)
     ```
 
-You can invalidate an existing cache by removing the `_cache` directory associated with your R Markdown document. There are many additional options available for controlling caching behavior, see the [knitr caching]() documentation for details.
+You can invalidate an existing cache by removing the `_cache` directory associated with your R Markdown document. There are many additional options available for controlling caching behavior, see the [knitr caching](http://yihui.name/knitr/demo/cache/) documentation for details.
 
 ## Server Startup
 
