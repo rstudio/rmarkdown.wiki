@@ -96,7 +96,9 @@ You can invalidate an existing cache by removing the `_cache` directory associat
 
 We've discussed the two main execution contexts (rendering and serving) as well as some hybrid contexts used for shared code and data. There is one additional context (`context="server_start"`) which may be useful depending on your requirements. 
 
-The `server_start` context executes once when the Shiny document is first run and is *not* re-executed for each new user of the document. This makes it ideal for setup code and data loading, and in fact the `setup` and `data` contexts above are just shorthand ways of adding code to the `server_start` context. You can add your own startup code explicitly by including chunks with the `context="server_start"` attribute:
+The `server_start` context executes once when the Shiny document is first run and is *not* re-executed for each new user of the document. This makes it ideal for setup code and data loading, and in fact the `setup` and `data` contexts above are just shorthand ways of adding code to the `server_start` context. 
+
+You can add your own startup code explicitly by including chunks with the `context="server_start"` attribute:
 
     ```{r, context="server_start"}
     library(DBI)
@@ -161,23 +163,48 @@ Here's a complete example of a [flexdashboard](http://rmarkdown.rstudio.com/flex
     
 ## Execution Flow
 
-Now that we've seen some examples of the various contexts at work it's worth a re-cap of the execution flow for `runtime: shiny_predered`. Here are the important contexts:
+Now that we've seen some examples of the various contexts at work it's worth a re-cap of the overall execution flow for `runtime: shiny_predered`. There are two distinct phases of execution: 
 
-1. There are two distinct phases of execution: 
+1. Rendering (call to `rmarkdown::render` done offline before a document is deployed); and
 
-    - Rendering (call to `rmarkdown::render` done offline before a document is deployed); and
-    - Serving (code that runs as the back-end of the document when it's deployed to end users)
+2. Serving (code that runs as the back-end of the document when it's deployed to end users)
+
+Chunks are handled during the rendering phase as follows:
+
+1. All chunks execept ones with `context="server"` and `context="server_start"` are executed.
+
+2. Chunks are executed in the order in which they appear within the document.
+
+Chunks are handled within the serving phase as follows:
+
+1. Chunks with `context="setup"`, `context="data"`, and `context="server_start"` are processed (note that `context="data"` chunks are not actually executed, rather, the data they created during the rendering phase is loaded). These chunks are processed in the order in which they appear in the document.
+
+2. Chunks with `context="server"` are executed, also in the order in which they appear in the document.
+
+If you are accustomed to thinking about Shiny applications in terms of ui.R and server.R here's how `runtime: shiny_prerendered` maps to the way code is executed in those files:
+
+**ui.R**
+
+    context="setup"
+    context="data"
+    
+    Other non-server chunks
 
 
-2. The following execution contexts are utilized within the two contexts:
+**server.R**
+
+    context="setup"
+    context="data"
+    context="server_start"
+
+    function(input, output, session) {
+      context="server"    
+    }
 
 
-| Rendering  | Serving |
-|------------------------------|------------------------------|
-| `context="setup"`  | `context="setup"`  |
-| `context="data"` (save the data)  | `context="data"` (load the data)  |
-| All other non-server chunks | `context="server_start"`  |
-|  | `context="server"`  |
+
+
+
 
 
 
