@@ -18,9 +18,9 @@ If you are running RStudio you should also download the daily build of RStudio (
 
 The execution of documents with `runtime: shiny_prerendered` is divided into two main contexts:
 
-1. **Rendering** --- This is the traditional `rmarkdown::render` step that includes using knitr to execute R code chunks and pandoc to generate an HTML document. This step is also used to generate Shiny UI elements (i.e. code traditionally included in a Shiny `ui.R` file).
+1. **Rendering**---This is the traditional `rmarkdown::render` step that includes using knitr to execute R code chunks and pandoc to generate an HTML document. This step is also used to generate Shiny UI elements (i.e. code traditionally included in a Shiny `ui.R` file).
 
-2. **Serving** --- This is the code that runs when the interactive document is served, and includes Shiny server code (i.e. code traditionally included in a Shiny `server.R` file).
+2. **Serving**---This is the code that runs when the interactive document is served, and includes Shiny server code (i.e. code traditionally included in a Shiny `server.R` file).
 
 This is conceptually no different than the two execution contexts that all Shiny applications have (UI and server), the main practical distinction being that all UI and server code is included within the same R Markdown source file. 
 
