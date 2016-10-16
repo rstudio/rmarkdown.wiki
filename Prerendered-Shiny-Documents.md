@@ -103,7 +103,11 @@ The `server_start` context executes once when the Shiny document is first run an
     db <- dbConnect(...)
     ```
 
-Many use cases for the `server_start` context are already handled by the `setup` and `data` contexts, however as illustrated above there are some initialization tasks like establishing connections to remote servers that can't be included in a `data` chunk so are better done during `server_start`.
+Many use cases for the `server_start` context are already handled by the `setup` and `data` contexts, however there are other tasks better suited to `server_start`, including:
+
+1. Establishing shared connections to remote servers (e.g. databases, Spark contexts, etc.).
+
+2. Creating reactive values intended to be shared across sessions (e.g. with [reactivePoll](http://shiny.rstudio.com/reference/shiny/latest/reactivePoll.html) or [reactiveFileReader](http://shiny.rstudio.com/reference/shiny/latest/reactiveFileReader.html)).
 
 ## Complete Example
 
@@ -155,6 +159,29 @@ Here's a complete example of a [flexdashboard](http://rmarkdown.rstudio.com/flex
     })
     ```
     
+## Execution Flow
+
+Now that we've seen some examples of the various contexts at work it's worth a re-cap of the execution flow for `runtime: shiny_predered`. Here are the important contexts:
+
+1. There are two distinct phases of execution: 
+
+    - Rendering (call to `rmarkdown::render` done offline before a document is deployed); and
+    - Serving (code that runs as the back-end of the document when it's deployed to end users)
+
+
+2. The following execution contexts are utilized within the two contexts:
+
+
+| Rendering  | Serving |
+|------------------------------|------------------------------|
+| `context="setup"`  | `context="setup"`  |
+| `context="data"` (save the data)  | `context="data"` (load the data)  |
+| All other non-server chunks | `context="server_start"`  |
+|  | `context="server"`  |
+
+
+
+
 
 
 
