@@ -2,7 +2,7 @@
 
 ## Overview
 
-The traditional way to add Shiny components to an R Markdown document is through the use of `runtime: shiny`. This method provides a very straightforward development experience (you can use Shiny UI and server functions anywhere you like within the document) however because it requires a full document render for each end user browser session it can perform poorly for documents that don't render quickly.
+The traditional way to add Shiny components to an R Markdown document is through the use of `runtime: shiny`. This method provides a very straightforward development experience (you can use Shiny UI and server functions anywhere you like within the document). However, because it requires a full document render for each end user browser session it can perform poorly for documents that don't render quickly.
 
 Ideally, we could have interactive documents that are prerendered (i.e. render/knit a single time *prior to* their deployment) and as a result be very quick to load. It would also be beneficial to extend the notion of prerendering to data, so that expensive data import and manipulation tasks could be done up front and not slow down startup and load times.
 
