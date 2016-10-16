@@ -96,7 +96,7 @@ You can invalidate an existing cache by removing the `_cache` directory associat
 
 We've discussed the two main execution contexts (rendering and serving) as well as some hybrid contexts used for shared code and data. There is one additional context (`context="server_start"`) which may be useful depending on your requirements. 
 
-The `server_start` context executes once when the Shiny document is first run and is *not* re-executed for each new user of the document. This makes it ideal for setup code and data loading, and in fact the `setup` and `data` contexts above are just shorthand ways of adding code to the `server_start` context. 
+The `server_start` context executes once when the Shiny document is first run and is *not* re-executed for each new user of the document. This makes it ideal for setup code and data loading, and in fact the `setup` and `data` contexts above are just alternative means of adding code to the `server_start` context. 
 
 You can add your own startup code explicitly by including chunks with the `context="server_start"` attribute:
 
