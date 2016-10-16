@@ -163,7 +163,7 @@ Here's a complete example of a [flexdashboard](http://rmarkdown.rstudio.com/flex
     
 ## Execution Flow
 
-Now that we've seen some examples of the various contexts at work it's worth a re-cap of the overall execution flow for `runtime: shiny_predered`. There are two distinct phases of execution: 
+Now that we've seen some examples of the various contexts at work it's worth a re-cap of the overall execution flow for `runtime: shiny_prerendered`. There are two distinct phases of execution: 
 
 1. Rendering (call to `rmarkdown::render` done offline before a document is deployed); and
 
