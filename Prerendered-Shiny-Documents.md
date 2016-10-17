@@ -172,7 +172,7 @@ Now that we've seen some examples of the various contexts at work it's worth a r
     context="setup"
     context="data"
     
-    Other R code chunks without a "server" context
+    Other R code chunks
 
 **server.R**
 
