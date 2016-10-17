@@ -14,7 +14,7 @@ devtools::install_github("rstudio/rmarkdown")
 
 If you are running RStudio you should also download the daily build of RStudio (v1.0.102 or later) as it includes features that allow you easily run and preview `runtime: shiny_prerendered` documents within the IDE. Download links for the daily build are here: [Ubuntu](https://s3.amazonaws.com/rstudio-dailybuilds/rstudio-1.0.102-amd64.deb), [Mac OS X](https://s3.amazonaws.com/rstudio-dailybuilds/RStudio-1.0.102.dmg), [Windows](https://s3.amazonaws.com/rstudio-dailybuilds/RStudio-1.0.102.exe)
 
-## Rendering and Serving
+## Execution Contexts
 
 The execution of documents with `runtime: shiny_prerendered` is divided into two main contexts:
 
