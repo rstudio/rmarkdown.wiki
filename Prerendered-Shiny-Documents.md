@@ -6,10 +6,10 @@ The traditional way to add Shiny components to an R Markdown document is through
 
 Ideally, we could have interactive documents that are prerendered (i.e. render/knit a single time *prior to* their deployment) and as a result be very quick to load. It would also be beneficial to extend the notion of prerendering to data, so that expensive data import and manipulation tasks could be done up front and not slow down startup and load times.
 
-To address these requirements a new `runtime: shiny_prerendred` mode is currently under development. This document describes how to use `runtime: shiny_prerendered`. You can follow along and try it out by installing the `v1.0-patch` branch of the [rmarkdown](http://rmarkdown.rstudio.com) package:
+To address these requirements a new `runtime: shiny_prerendred` mode is currently under development. This document describes how to use `runtime: shiny_prerendered`. You can follow along and try it out by installing the development version of the [rmarkdown](http://rmarkdown.rstudio.com) package:
 
 ```r
-devtools::install_github("rstudio/rmarkdown", ref = "v1.0-patch")
+devtools::install_github("rstudio/rmarkdown")
 ```
 
 If you are running RStudio you should also download the daily build of RStudio (v1.0.102 or later) as it includes features that allow you easily run and preview `runtime: shiny_prerendered` documents within the IDE. Download links for the daily build are here: [Ubuntu](https://s3.amazonaws.com/rstudio-dailybuilds/rstudio-1.0.102-amd64.deb), [Mac OS X](https://s3.amazonaws.com/rstudio-dailybuilds/RStudio-1.0.102.dmg), [Windows](https://s3.amazonaws.com/rstudio-dailybuilds/RStudio-1.0.102.exe)
