@@ -49,6 +49,23 @@ The output from normal R Markdown chunks creates the document's content and Shin
 
 Normal chunks that create the UI are processed during `rmarkdown::render`, and can therefore execute prior to the deployment of your document. This means that unlike with `runtime: shiny`, the time required to render your document does not impact the startup or load time of the document for end users.
 
+### Context Separation
+
+It's critical to understand that the `"render"` and `"server"` contexts are run in completely separate R sessions: `"render"` is run once during `rmarkdown::render`, and `"server"` is run many times by shiny. That means you can not access variables created in `"render"` chunks within `"server"` chunks, and vice versa. For example, the following code won't work:
+
+    ```{r, echo=FALSE}
+    a <- 10
+    textOutput("text")
+    ```
+
+    ```{r, context="server"}
+    output$text <- renderText({ a })
+    ```
+
+This won't work because the `"server"` context can't see the definition of the variable `a` (since the two chunks will execute in entirely different R sessions).
+
+It is of course very convenient to be able to share values between execution contexts, and below we'll describe a couple of hybrid contexts that can be used accomplish this.
+
 ## Other Contexts
 
 The `"render"` and `"server"` contexts provide the basic framework for using `runtime: shiny_prerendered` and are sufficient for creating simple documents and applications. There are also a number of additional contexts which (among other things) enable you to share code and data between `"render"` and `"server"` contexts which are also worth learning about. These contexts are described below.
