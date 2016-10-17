@@ -81,16 +81,18 @@ Note that R objects created within a `context="data"` chunk are available to bot
 
 ### Knitr Caching
 
-You can further improve the performance of data rendering by adding the `cache=TRUE` attribute to the data chunk. This will cause the code chunk to be re-executed only when it's underlying R code changes. For example:
+You can further improve the performance of data rendering by adding the `cache=TRUE` attribute to the data chunk. This will cause the code chunk to be re-executed only when required. For example:
 
 
-    ```{context="data", cache=TRUE, include=FALSE}
+    ```{context="data", cache=TRUE, cache.extra=file.info("data.csv")$mtime, include=FALSE}
     # load data
     dataset <- import_data("data.csv")
     dataset <- sample_n(dataset, 1000)
     ```
 
-You can invalidate an existing cache by removing the `_cache` directory associated with your R Markdown document. There are many additional options available for controlling caching behavior, see the [knitr caching](http://yihui.name/knitr/demo/cache/) documentation for details.
+For the above example the cache will be invalided if either the code in the chunk changes or the modification time of the "data.csv" file changes (this is accomplished using the `cache.extra` option).
+
+You can also invalidate an existing cache by removing the `_cache` directory associated with your R Markdown document. There are many additional options available for controlling caching behavior, see the [knitr caching](http://yihui.name/knitr/demo/cache/) documentation for details.
 
 ## Server Startup
 
