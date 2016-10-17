@@ -165,17 +165,17 @@ Here's a complete example of a [flexdashboard](http://rmarkdown.rstudio.com/flex
 
 Now that we've seen some examples of the various contexts at work it's worth a re-cap of the overall execution flow for `runtime: shiny_prerendered`. There are two distinct phases of execution: 
 
-1. Rendering (call to `rmarkdown::render` done offline before a document is deployed); and
+1. **Rendering** (call to `rmarkdown::render` done offline before a document is deployed); and
 
-2. Serving (code that runs as the back-end of the document when it's deployed to end users)
+2. **Serving** (code that runs as the back-end of the document when it's deployed to end users)
 
-Chunks are handled during the rendering phase as follows:
+Chunks are handled during the **rendering** phase as follows:
 
 1. All chunks execept ones with `context="server"` and `context="server_start"` are executed.
 
 2. Chunks are executed in the order in which they appear within the document.
 
-Chunks are handled within the serving phase as follows:
+Chunks are handled within the **serving** phase as follows:
 
 1. Chunks with `context="setup"`, `context="data"`, and `context="server_start"` are processed (note that `context="data"` chunks are not actually executed, rather, the data they created during the rendering phase is loaded). These chunks are processed in the order in which they appear in the document.
 
