@@ -22,7 +22,7 @@ The execution of documents with `runtime: shiny_prerendered` is divided into two
 
 2. **`context="server"`**. This is the code that runs when the interactive document is served, and includes Shiny server code (i.e. code traditionally included in a Shiny `server.R` file).
 
-This is conceptually no different than the two execution contexts that traditional Shiny applications have (ui.R and server.R), the main practical distinction being that all UI and server code is included within the same R Markdown source file. 
+This provides a hybrid model of execution, where some code is run once when the document is rendered (like R Markdown) and some code is run for every user interaction (like Shiny).
 
 Here's a simple example:
 
