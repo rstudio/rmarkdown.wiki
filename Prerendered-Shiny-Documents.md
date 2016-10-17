@@ -45,7 +45,7 @@ Here's a simple example:
     })
     ```
 
-The output from normal R Markdown chunks creates the document's content and Shiny UI. R Markdown chunks with the `context="server"` attribute create the Shiny server. Note that you can have as many `context="server"` chunks as you like within your document, enabling you to locate server code in immediate proximity to it's related UI code.
+The output from normal R Markdown chunks creates the document's content and Shiny UI. R Markdown chunks with the `context="server"` are combined to create the Shiny server function. You can have as many `server` chunks as you like, allowing you to co-locate server and UI code.
 
 Normal chunks that create the UI are processed during `rmarkdown::render`, and can therefore execute prior to the deployment of your document. This means that unlike with `runtime: shiny`, the time required to render your document does not impact the startup or load time of the document for end users.
 
