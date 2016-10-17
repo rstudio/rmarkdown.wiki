@@ -88,7 +88,7 @@ Note that R objects created within a `context="data"` chunk are available to bot
 You can further improve the performance of data rendering by adding the `cache=TRUE` attribute to the data chunk. This will cause the code chunk to be re-executed only when required. For example:
 
 
-    ```{context="data", cache=TRUE, cache.extra=file.info("data.csv")$mtime, include=FALSE}
+    ```{context="data", cache=TRUE, cache.extra=file.info("data.csv")$mtime}
     # load data
     dataset <- import_data("data.csv")
     dataset <- sample_n(dataset, 1000)
